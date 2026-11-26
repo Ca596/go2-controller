@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "Go2 Controller",
+    "slug": "go2-controller",
+    "version": "0.1.0",
+    "orientation": "landscape",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "plugins": [
+      "expo-dev-client",
+      [
+        "@config-plugins/react-native-webrtc",
+        {
+          "cameraPermission": "Este app não usa a câmera do celular.",
+          "microphonePermission": "Este app não usa o microfone do celular."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true,
+            "minSdkVersion": 24
+          }
+        }
+      ]
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.go2controller.app",
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "Necessário para se comunicar com o robô Go2 na rede local.",
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        }
+      }
+    },
+    "android": {
+      "package": "com.go2controller.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0E1220",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    }
+  }
+}
